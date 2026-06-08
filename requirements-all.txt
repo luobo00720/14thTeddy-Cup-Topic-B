@@ -1,0 +1,16 @@
+# 一次性安装三题依赖（Python >= 3.10）
+# 用法: pip install -r requirements-all.txt
+# 然后: cd 问题二 && pip install -e ".[dev,rag]"   （或与 问题三 二选一）
+
+-r requirements.txt
+
+fastapi>=0.115,<1.0
+uvicorn>=0.30,<1.0
+pydantic>=2.8,<3.0
+PyYAML>=6.0,<7.0
+pandas>=2.2,<3.0
+matplotlib>=3.9,<4.0
+sqlglot>=26.0,<27.0
+pypdf>=6.0,<7.0
+
+pytest>=8.3,<9.0

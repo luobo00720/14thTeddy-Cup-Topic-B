@@ -1,0 +1,133 @@
+{
+  "generated_from": "/Users/mac1/Desktop/泰迪杯/TaidiCup/问题一/reports/data_quality_report.csv",
+  "rows": [
+    {
+      "table": "core_performance_indicators_sheet",
+      "field": "operating_revenue_yoy_growth",
+      "null_before": 22,
+      "null_after": 21,
+      "filled": 1,
+      "fill_rate": "4.55%"
+    },
+    {
+      "table": "core_performance_indicators_sheet",
+      "field": "operating_revenue_qoq_growth",
+      "null_before": 287,
+      "null_after": 189,
+      "filled": 98,
+      "fill_rate": "34.15%"
+    },
+    {
+      "table": "core_performance_indicators_sheet",
+      "field": "net_profit_yoy_growth",
+      "null_before": 28,
+      "null_after": 25,
+      "filled": 3,
+      "fill_rate": "10.71%"
+    },
+    {
+      "table": "core_performance_indicators_sheet",
+      "field": "net_profit_qoq_growth",
+      "null_before": 292,
+      "null_after": 193,
+      "filled": 99,
+      "fill_rate": "33.90%"
+    },
+    {
+      "table": "core_performance_indicators_sheet",
+      "field": "net_profit_margin",
+      "null_before": 135,
+      "null_after": 17,
+      "filled": 118,
+      "fill_rate": "87.41%"
+    },
+    {
+      "table": "core_performance_indicators_sheet",
+      "field": "net_asset_per_share",
+      "null_before": 170,
+      "null_after": 59,
+      "filled": 111,
+      "fill_rate": "65.29%"
+    },
+    {
+      "table": "core_performance_indicators_sheet",
+      "field": "operating_cf_per_share",
+      "null_before": 184,
+      "null_after": 65,
+      "filled": 119,
+      "fill_rate": "64.67%"
+    },
+    {
+      "table": "balance_sheet",
+      "field": "asset_total_assets_yoy_growth",
+      "null_before": 253,
+      "null_after": 143,
+      "filled": 110,
+      "fill_rate": "43.48%"
+    },
+    {
+      "table": "balance_sheet",
+      "field": "liability_total_liabilities_yoy_growth",
+      "null_before": 258,
+      "null_after": 148,
+      "filled": 110,
+      "fill_rate": "42.64%"
+    },
+    {
+      "table": "balance_sheet",
+      "field": "asset_liability_ratio",
+      "null_before": 22,
+      "null_after": 22,
+      "filled": 0,
+      "fill_rate": "0.00%"
+    },
+    {
+      "table": "income_sheet",
+      "field": "operating_revenue_yoy_growth",
+      "null_before": 218,
+      "null_after": 176,
+      "filled": 42,
+      "fill_rate": "19.27%"
+    },
+    {
+      "table": "income_sheet",
+      "field": "net_profit_yoy_growth",
+      "null_before": 230,
+      "null_after": 188,
+      "filled": 42,
+      "fill_rate": "18.26%"
+    },
+    {
+      "table": "cash_flow_sheet",
+      "field": "net_cash_flow_yoy_growth",
+      "null_before": 417,
+      "null_after": 337,
+      "filled": 80,
+      "fill_rate": "19.18%"
+    },
+    {
+      "table": "cash_flow_sheet",
+      "field": "operating_cf_ratio_of_net_cf",
+      "null_before": 64,
+      "null_after": 30,
+      "filled": 34,
+      "fill_rate": "53.12%"
+    },
+    {
+      "table": "cash_flow_sheet",
+      "field": "investing_cf_ratio_of_net_cf",
+      "null_before": 64,
+      "null_after": 30,
+      "filled": 34,
+      "fill_rate": "53.12%"
+    },
+    {
+      "table": "cash_flow_sheet",
+      "field": "financing_cf_ratio_of_net_cf",
+      "null_before": 67,
+      "null_after": 33,
+      "filled": 34,
+      "fill_rate": "50.75%"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Task2ConversationResponse",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["Q", "A"],
+    "properties": {
+      "Q": {
+        "type": "string"
+      },
+      "A": {
+        "type": "object",
+        "required": ["content"],
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "image": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "additionalProperties": false
+  }
+}
+

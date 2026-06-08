@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taidi Finance Chat</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --panel: #fffaf2;
+      --panel-strong: #fff;
+      --line: #d7c7af;
+      --ink: #1f1a14;
+      --muted: #6c6254;
+      --accent: #8f3d2e;
+      --user-soft: #d7efed;
+      --shadow: 0 18px 50px rgba(67, 42, 24, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(143, 61, 46, 0.14), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(31, 95, 91, 0.12), transparent 30%),
+        linear-gradient(180deg, #f7f2e9 0%, var(--bg) 100%);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+
+    .shell {
+      width: min(1200px, calc(100vw - 32px));
+      margin: 24px auto;
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .panel {
+      background: rgba(255, 250, 242, 0.92);
+      border: 1px solid rgba(215, 199, 175, 0.9);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .sidebar {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .brand h1,
+    .chat-head h2 {
+      margin: 0;
+    }
+
+    .brand p,
+    .chat-head p,
+    .hint {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .brand h1 {
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field label,
+    .meta-title,
+    .message .role {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .field input,
+    .field textarea,
+    .composer textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel-strong);
+      padding: 12px 14px;
+      font: inherit;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .field textarea,
+    .composer textarea {
+      resize: vertical;
+    }
+
+    .field textarea {
+      min-height: 120px;
+    }
+
+    .examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip,
+    .button {
+      font: inherit;
+      cursor: pointer;
+      transition: transform 120ms ease, opacity 120ms ease, border-color 120ms ease;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--panel-strong);
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: var(--ink);
+    }
+
+    .chip:hover,
+    .button:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .chat-wrap {
+      min-height: calc(100vh - 48px);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      overflow: hidden;
+    }
+
+    .chat-head {
+      padding: 22px 24px 14px;
+      border-bottom: 1px solid rgba(215, 199, 175, 0.8);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-end;
+    }
+
+    .status,
+    .actions-left {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .messages {
+      padding: 22px 24px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .welcome,
+    .message.assistant {
+      background: var(--panel-strong);
+      border: 1px solid rgba(143, 61, 46, 0.18);
+    }
+
+    .welcome {
+      padding: 18px;
+      border-radius: 18px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .message {
+      max-width: 88%;
+      padding: 16px 18px;
+      border-radius: 20px;
+      animation: rise 180ms ease;
+    }
+
+    .message.user {
+      align-self: flex-end;
+      background: var(--user-soft);
+      border: 1px solid rgba(31, 95, 91, 0.18);
+    }
+
+    .message.assistant {
+      align-self: flex-start;
+    }
+
+    .message .role {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .message .text {
+      white-space: pre-wrap;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .meta {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(215, 199, 175, 0.9);
+      display: grid;
+      gap: 10px;
+    }
+
+    .meta-block {
+      display: grid;
+      gap: 6px;
+    }
+
+    pre {
+      margin: 0;
+      padding: 12px 14px;
+      background: #1f1b18;
+      color: #f8f3ed;
+      border-radius: 14px;
+      overflow: auto;
+      font-size: 12px;
+      line-height: 1.6;
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .images {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .images img {
+      width: min(100%, 320px);
+      border-radius: 16px;
+      border: 1px solid rgba(215, 199, 175, 0.9);
+      background: #fff;
+    }
+
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .suggestion-button {
+      border: 1px solid rgba(143, 61, 46, 0.28);
+      background: #fff7f2;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 120ms ease, border-color 120ms ease;
+    }
+
+    .suggestion-button:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .composer {
+      padding: 16px 24px 24px;
+      border-top: 1px solid rgba(215, 199, 175, 0.8);
+      display: grid;
+      gap: 12px;
+    }
+
+    .composer textarea {
+      min-height: 88px;
+      border-radius: 18px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .button {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 18px;
+    }
+
+    .button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: #fff7f2;
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .chat-wrap {
+        min-height: auto;
+      }
+
+      .message {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="panel sidebar">
+      <div class="brand">
+        <h1>Finance Chat</h1>
+        <p>用于测试当前多轮对话链路。保留同一个 <code>session_id</code>，第二轮开始会复用上下文。</p>
+      </div>
+
+      <div class="field">
+        <label for="sessionId">Session ID</label>
+        <input id="sessionId" value="demo-session">
+      </div>
+
+      <div class="field">
+        <label for="questionId">Question ID</label>
+        <input id="questionId" value="B0001">
+      </div>
+
+      <div class="field">
+        <label for="apiBase">API Base</label>
+        <input id="apiBase" value="">
+      </div>
+
+      <p class="hint">`API Base` 留空时默认走当前站点。</p>
+
+      <div class="field">
+        <label>示例</label>
+        <div class="examples">
+          <button class="chip" type="button" data-prompt="金花股份利润总额是多少">单轮查询</button>
+          <button class="chip" type="button" data-prompt="金花股份利润总额是多少&#10;2025年第三季度的">多轮补全</button>
+          <button class="chip" type="button" data-prompt="金花股份近几年利润总额变化趋势">趋势查询</button>
+          <button class="chip" type="button" data-prompt="2024年利润最高的top2企业是哪家">排名查询</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="batchInput">批量回放</label>
+        <textarea id="batchInput" placeholder="每行一轮，对同一个 session 依次发送。"></textarea>
+      </div>
+
+      <button class="button secondary" id="playBatch" type="button">顺序发送批量回放</button>
+    </aside>
+
+    <main class="panel chat-wrap">
+      <div class="chat-head">
+        <div>
+          <h2>多轮对话测试台</h2>
+          <p>前端只展示回答文字和图表；SQL、trace、warnings 会写入调试日志。</p>
+        </div>
+        <div class="status" id="status">空闲</div>
+      </div>
+
+      <section class="messages" id="messages">
+        <div class="welcome">
+          建议先用同一个 <code>session_id</code> 连发两轮：
+          第 1 轮问“金花股份利润总额是多少”，第 2 轮只补“2025年第三季度的”，用来观察澄清和上下文续接。
+        </div>
+      </section>
+
+      <form class="composer" id="composer">
+        <textarea id="prompt" placeholder="输入问题。按 Ctrl+Enter 发送。"></textarea>
+        <div class="actions">
+          <div class="actions-left">
+            <span id="turnCount">0 turns</span>
+          </div>
+          <div>
+            <button class="button secondary" id="clearChat" type="button">清空界面</button>
+            <button class="button primary" id="sendBtn" type="submit">发送</button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    const messagesEl = document.getElementById("messages");
+    const statusEl = document.getElementById("status");
+    const turnCountEl = document.getElementById("turnCount");
+    const promptEl = document.getElementById("prompt");
+    const sessionIdEl = document.getElementById("sessionId");
+    const questionIdEl = document.getElementById("questionId");
+    const apiBaseEl = document.getElementById("apiBase");
+    const batchInputEl = document.getElementById("batchInput");
+    const sendBtnEl = document.getElementById("sendBtn");
+    let turnCount = 0;
+
+    function normalizeBase(base) {
+      const trimmed = base.trim();
+      return trimmed ? trimmed.replace(/\/$/, "") : window.location.origin;
+    }
+
+    function advanceQuestionId() {
+      const match = questionIdEl.value.match(/^([A-Za-z]+)(\d+)$/);
+      if (!match) {
+        return;
+      }
+      const [, prefix, num] = match;
+      const next = String(Number(num) + 1).padStart(num.length, "0");
+      questionIdEl.value = `${prefix}${next}`;
+    }
+
+    function renderPreBlock(title, content) {
+      const block = document.createElement("div");
+      block.className = "meta-block";
+      const titleEl = document.createElement("div");
+      titleEl.className = "meta-title";
+      titleEl.textContent = title;
+      const pre = document.createElement("pre");
+      pre.textContent = content;
+      block.append(titleEl, pre);
+      return block;
+    }
+
+    function renderListBlock(title, items) {
+      const block = document.createElement("div");
+      block.className = "meta-block";
+      const titleEl = document.createElement("div");
+      titleEl.className = "meta-title";
+      titleEl.textContent = title;
+      const list = document.createElement("ul");
+      items.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+      });
+      block.append(titleEl, list);
+      return block;
+    }
+
+    function renderImagesBlock(images) {
+      const block = document.createElement("div");
+      block.className = "meta-block";
+      const titleEl = document.createElement("div");
+      titleEl.className = "meta-title";
+      titleEl.textContent = "Images";
+      const imagesWrap = document.createElement("div");
+      imagesWrap.className = "images";
+      images.forEach((src) => {
+        const img = document.createElement("img");
+        img.src = src.replace(/^\.\//, "/");
+        img.alt = src;
+        imagesWrap.appendChild(img);
+      });
+      block.append(titleEl, imagesWrap);
+      return block;
+    }
+
+    function renderReferencesBlock(references) {
+      const block = document.createElement("div");
+      block.className = "meta-block";
+      const titleEl = document.createElement("div");
+      titleEl.className = "meta-title";
+      titleEl.textContent = "References";
+      const list = document.createElement("ul");
+      references.forEach((ref) => {
+        const li = document.createElement("li");
+        const parts = [];
+        if (ref.paper_path) {
+          parts.push(ref.paper_path);
+        }
+        if (ref.text) {
+          parts.push(ref.text);
+        }
+        if (ref.paper_image) {
+          parts.push(`图表: ${ref.paper_image}`);
+        }
+        li.textContent = parts.join(" | ");
+        list.appendChild(li);
+      });
+      block.append(titleEl, list);
+      return block;
+    }
+
+    function renderSuggestionsBlock(questions) {
+      const block = document.createElement("div");
+      block.className = "meta-block";
+      const titleEl = document.createElement("div");
+      titleEl.className = "meta-title";
+      titleEl.textContent = "推荐追问";
+      const wrap = document.createElement("div");
+      wrap.className = "suggestions";
+      questions.slice(0, 3).forEach((question) => {
+        const button = document.createElement("button");
+        button.className = "suggestion-button";
+        button.type = "button";
+        button.textContent = question;
+        button.addEventListener("click", async () => {
+          promptEl.value = question;
+          await sendPrompt(question);
+          promptEl.value = "";
+        });
+        wrap.appendChild(button);
+      });
+      block.append(titleEl, wrap);
+      return block;
+    }
+
+    function appendMessage(role, text, extras = {}) {
+      const wrap = document.createElement("article");
+      wrap.className = `message ${role}`;
+
+      const roleEl = document.createElement("span");
+      roleEl.className = "role";
+      roleEl.textContent = role === "user" ? "User" : "Assistant";
+
+      const textEl = document.createElement("div");
+      textEl.className = "text";
+      textEl.textContent = text;
+      wrap.append(roleEl, textEl);
+
+      const blocks = [];
+      if (extras.references && extras.references.length) {
+        blocks.push(renderReferencesBlock(extras.references));
+      }
+      if (extras.images && extras.images.length) {
+        blocks.push(renderImagesBlock(extras.images));
+      }
+      if (extras.suggestedQuestions && extras.suggestedQuestions.length) {
+        blocks.push(renderSuggestionsBlock(extras.suggestedQuestions));
+      }
+
+      if (blocks.length) {
+        const metaEl = document.createElement("div");
+        metaEl.className = "meta";
+        blocks.forEach((block) => metaEl.appendChild(block));
+        wrap.appendChild(metaEl);
+      }
+
+      messagesEl.appendChild(wrap);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    function normalizeImages(images) {
+      if (!Array.isArray(images)) {
+        return [];
+      }
+      return images.filter(Boolean);
+    }
+
+    function latestDisplayTurn(payload) {
+      const answer = payload.answer || {};
+      const turns = Array.isArray(answer.turns) ? answer.turns : [];
+      const latestTurn = turns[turns.length - 1];
+      if (latestTurn) {
+        return {
+          content: latestTurn.content || "无返回内容",
+          images: normalizeImages(latestTurn.images),
+          references: Array.isArray(latestTurn.references) ? latestTurn.references : []
+        };
+      }
+
+      const taskPayload = payload.task2_payload || answer.conversation_payload || [];
+      const latestPayload = Array.isArray(taskPayload) ? taskPayload[taskPayload.length - 1] : null;
+      const latestAnswer = latestPayload && latestPayload.A ? latestPayload.A : {};
+      return {
+        content: latestAnswer.content || "无返回内容",
+        images: normalizeImages(latestAnswer.image),
+        references: Array.isArray(latestAnswer.references) ? latestAnswer.references : []
+      };
+    }
+
+    function setBusy(isBusy, text = "") {
+      sendBtnEl.disabled = isBusy;
+      statusEl.textContent = isBusy ? text || "处理中" : "空闲";
+    }
+
+    function bumpTurns() {
+      turnCount += 1;
+      turnCountEl.textContent = `${turnCount} turns`;
+    }
+
+    async function sendPrompt(prompt) {
+      const text = prompt.trim();
+      if (!text) {
+        return;
+      }
+
+      appendMessage("user", text);
+      bumpTurns();
+      setBusy(true, "请求中");
+
+      try {
+        const response = await fetch(`${normalizeBase(apiBaseEl.value)}/ask`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question_id: questionIdEl.value.trim() || "B0001",
+            session_id: sessionIdEl.value.trim() || "demo-session",
+            question: text
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const payload = await response.json();
+        const latest = latestDisplayTurn(payload);
+
+        appendMessage("assistant", latest.content, {
+          images: latest.images,
+          references: latest.references,
+          suggestedQuestions: payload.suggested_questions || []
+        });
+        bumpTurns();
+        advanceQuestionId();
+      } catch (error) {
+        appendMessage("assistant", `请求失败: ${error.message}`);
+        bumpTurns();
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    document.getElementById("composer").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const text = promptEl.value;
+      promptEl.value = "";
+      await sendPrompt(text);
+    });
+
+    promptEl.addEventListener("keydown", async (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+        event.preventDefault();
+        const text = promptEl.value;
+        promptEl.value = "";
+        await sendPrompt(text);
+      }
+    });
+
+    document.getElementById("clearChat").addEventListener("click", () => {
+      messagesEl.innerHTML = "";
+      turnCount = 0;
+      turnCountEl.textContent = "0 turns";
+      statusEl.textContent = "空闲";
+    });
+
+    document.getElementById("playBatch").addEventListener("click", async () => {
+      const lines = batchInputEl.value.split(/\r?\n/).map((item) => item.trim()).filter(Boolean);
+      for (const line of lines) {
+        await sendPrompt(line);
+      }
+    });
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        batchInputEl.value = chip.dataset.prompt || "";
+        promptEl.value = batchInputEl.value.split(/\r?\n/)[0] || "";
+      });
+    });
+  </script>
+</body>
+</html>

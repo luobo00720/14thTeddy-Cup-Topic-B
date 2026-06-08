@@ -1,0 +1,33 @@
+project_name: taidi-b-finance-assistant
+database:
+  backend: sqlite
+  path: data/structured/financial.db
+  host: 127.0.0.1
+  port: 3306
+  name: teddy_finance
+  user: root
+  password: replace-me
+  charset: utf8mb4
+llm:
+  backend: mock
+  # 也可直接复用问题一根目录 .env：
+  # - MYSQL_HOST / MYSQL_PORT / MYSQL_USER / MYSQL_PASSWORD / MYSQL_DATABASE
+  # - SILICONFLOW_API_KEY / SILICONFLOW_BASE_URL / SILICONFLOW_MODEL
+  # backend=mock 时不会调用大模型
+  # backend!=mock 时，必须提供 api_key/base_url/sql_model（可用环境变量覆盖）：
+  # - TAIDI_LLM_API_KEY
+  # - TAIDI_LLM_BASE_URL
+  # - TAIDI_LLM_SQL_MODEL
+  # - TAIDI_LLM_ANALYSIS_MODEL
+  api_key: replace-me
+  base_url: https://api.deepseek.com
+  sql_model: deepseek-chat
+  analysis_model: deepseek-chat
+knowledge_base:
+  research_manifest: data/kb/research_manifest.jsonl
+  vector_index: data/kb/faiss.index
+outputs:
+  result_dir: result
+  log_dir: logs
+  task2_excel: result/result_2.xlsx
+  task3_excel: result/result_3.xlsx

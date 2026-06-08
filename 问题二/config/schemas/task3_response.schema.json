@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Task3ConversationResponse",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["Q", "A"],
+    "properties": {
+      "Q": {
+        "type": "string"
+      },
+      "A": {
+        "type": "object",
+        "required": ["content"],
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "image": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "paper_path": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "paper_image": {
+                  "type": "string"
+                }
+              },
+              "required": ["paper_path", "text", "paper_image"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "additionalProperties": false
+  }
+}
